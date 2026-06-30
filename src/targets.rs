@@ -24,6 +24,7 @@ pub enum Architecture {
     Bpfeb,
     Bpfel,
     Hexagon,
+    Ia64,
     X86_32(X86_32Architecture),
     M68k,
     LoongArch64,
@@ -964,6 +965,7 @@ impl Architecture {
             | Avr
             | Bpfel
             | Hexagon
+            | Ia64
             | X86_32(_)
             | LoongArch64
             | Mips64(Mips64Architecture::Mips64el)
@@ -1041,6 +1043,7 @@ impl Architecture {
             | Pulley64
             | Pulley64be
             | Powerpc64
+            | Ia64
             | S390x
             | Sparc64
             | Sparcv9
@@ -1076,6 +1079,7 @@ impl Architecture {
             Bpfeb => Cow::Borrowed("bpfeb"),
             Bpfel => Cow::Borrowed("bpfel"),
             Hexagon => Cow::Borrowed("hexagon"),
+            Ia64 => Cow::Borrowed("ia64"),
             X86_32(x86_32) => x86_32.into_str(),
             LoongArch64 => Cow::Borrowed("loongarch64"),
             M68k => Cow::Borrowed("m68k"),
@@ -1396,6 +1400,7 @@ impl FromStr for Architecture {
             "bpfeb" => Bpfeb,
             "bpfel" => Bpfel,
             "hexagon" => Hexagon,
+            "ia64" => Ia64,
             "loongarch64" => LoongArch64,
             "m68k" => M68k,
             "msp430" => Msp430,
